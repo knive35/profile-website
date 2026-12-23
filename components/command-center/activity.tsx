@@ -57,7 +57,7 @@ export async function Activity() {
   return (
     <section id="activity" className="py-[52px] border-t border-divider">
       <div className="flex items-baseline gap-3 mb-6">
-        <span className="font-heading text-[13px] text-accent tracking-widest">06</span>
+        <span className="font-heading text-[13px] text-accent tracking-widest">07</span>
         <h2 className="m-0 font-heading text-[clamp(26px,3vw,34px)] text-ink">Coding activity</h2>
       </div>
 

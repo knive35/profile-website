@@ -10,7 +10,7 @@ export function Architecture() {
   return (
     <section id="architecture" className="py-[52px] border-t border-divider">
       <div className="flex items-baseline gap-3 mb-2">
-        <span className="font-heading text-[13px] text-accent tracking-widest">05</span>
+        <span className="font-heading text-[13px] text-accent tracking-widest">06</span>
         <h2 className="m-0 font-heading text-[clamp(26px,3vw,34px)] text-ink">How I build</h2>
       </div>
       <p className="m-0 mb-7 text-sm text-ink/60 max-w-[560px]">

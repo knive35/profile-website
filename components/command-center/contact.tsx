@@ -19,7 +19,7 @@ export function Contact() {
   return (
     <section id="contact" className="pt-[52px] pb-20 border-t border-divider">
       <div className="flex items-baseline gap-3 mb-6">
-        <span className="font-heading text-[13px] text-accent tracking-widest">07</span>
+        <span className="font-heading text-[13px] text-accent tracking-widest">08</span>
         <h2 className="m-0 font-heading text-[clamp(26px,3vw,34px)] text-ink">Contact</h2>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -50,6 +50,14 @@ export interface ProjectItem {
   githubUrl: string;
 }
 
+export interface GitHubProject {
+  title: string;
+  description: string;
+  techLine: string;
+  repoUrl: string;
+  liveUrl?: string;
+}
+
 export interface ArchNode {
   name: string;
   tooltip: string;
@@ -73,6 +81,7 @@ export interface ProfileData {
   skillGroups: SkillGroup[];
   experience: ExperienceItem[];
   projects: ProjectItem[];
+  github: { username: string; url: string; blurb: string; projects: GitHubProject[] };
   architecture: ArchNode[];
   socials: SocialLink[];
   email: string;
@@ -98,6 +107,7 @@ export const profileData: ProfileData = {
     { href: "#skills", label: "Skills" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
+    { href: "#github", label: "GitHub" },
     { href: "#architecture", label: "Architecture" },
     { href: "#activity", label: "Activity" },
     { href: "#contact", label: "Contact" },
@@ -265,6 +275,39 @@ export const profileData: ProfileData = {
       githubUrl: "https://github.com/knive35",
     },
   ],
+
+  github: {
+    username: "knive35",
+    url: "https://github.com/knive35",
+    blurb: "Public code, side projects and experiments.",
+    projects: [
+      {
+        title: "Game Gallery",
+        description: "22 multiplayer games and 6 puzzles for the browser. Create a room, share the link and play.",
+        techLine: "Node.js · Express · Socket.IO",
+        repoUrl: "https://github.com/knive35/squarehold",
+        liveUrl: "https://squarehold.onrender.com",
+      },
+      {
+        title: "This website",
+        description: "My portfolio, with live LeetCode stats.",
+        techLine: "Next.js · TypeScript · Tailwind CSS",
+        repoUrl: "https://github.com/knive35/profile-website",
+      },
+      {
+        title: "Java build pipeline on AWS",
+        description: "A small Java web app packaged with Maven, using dependencies from CodeArtifact.",
+        techLine: "Java · Maven · AWS CodeArtifact",
+        repoUrl: "https://github.com/knive35/nextwork-web-project",
+      },
+      {
+        title: "Ekart",
+        description: "A shopping site front end with a product carousel, login, profile and cart pages.",
+        techLine: "Angular · TypeScript · Angular Material",
+        repoUrl: "https://github.com/knive35/ekart-ui",
+      },
+    ],
+  },
 
   architecture: [
     { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },
