@@ -1,31 +1,30 @@
 import "./globals.css";
-import { ReactNode } from "react";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Schibsted_Grotesk } from "next/font/google";
 
-const barlow = Barlow({
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-barlow-condensed",
-  display: "swap",
-});
+const title = "Kamesh Burde, senior full stack engineer";
+const description =
+  "Portfolio of Kamesh Burde, a senior full stack engineer at Infosys in Bangalore: client platforms, open source projects and browser games.";
 
-export const metadata = {
-  title: "Kamesh Burde — Developer Command Center",
-  description:
-    "Kamesh Burde — Senior Software Engineer, Full Stack & Cloud. Specialist Programmer L3 at Infosys.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://profile-knive.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
-      <body className="grid-bg">{children}</body>
+    <html lang="en" className={grotesk.variable}>
+      <body>{children}</body>
     </html>
   );
 }
