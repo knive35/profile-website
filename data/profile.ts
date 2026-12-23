@@ -1,141 +1,287 @@
-export interface PersonalProject {
-  repo: string;
-  title: string;
-  year: string;
-  liveUrl?: string;
+export interface SocialLink {
+  name: string;
+  url: string;
+  iconName: "github" | "linkedin" | "mail";
+}
+
+export interface StatusRow {
+  k: string;
+  v: string;
+}
+
+export interface Counter {
+  label: string;
+  target: number;
+  suffix?: string;
+}
+
+export interface Skill {
+  name: string;
+  level: string;
+  used: string;
+}
+
+export interface SkillGroup {
+  name: string;
+  skills: Skill[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
   description: string;
+  achievements: string[];
   tech: string[];
 }
 
-export interface ClientProject {
+export interface ProjectDetail {
+  k: string;
+  v: string;
+}
+
+export interface ProjectItem {
+  id: string;
   title: string;
-  summary: string;
-  contribution: string;
-  challenge: string;
-  impact: string;
-  tech: string[];
+  description: string;
+  badges: string[];
+  techLine: string;
+  detail: ProjectDetail[];
+  githubUrl: string;
 }
 
-export const profile = {
+export interface ArchNode {
+  name: string;
+  tooltip: string;
+}
+
+export interface ProfileData {
+  name: string;
+  title: string;
+  tagline: string;
+  experienceYears: string;
+  company: string;
+  companyRole: string;
+  location: string;
+  availability: string;
+  education: string;
+  navLinks: { href: string; label: string }[];
+  statusRows: StatusRow[];
+  counters: Counter[];
+  currentFocus: { headline: string; techLine: string };
+  about: { paragraphs: string[] };
+  skillGroups: SkillGroup[];
+  experience: ExperienceItem[];
+  projects: ProjectItem[];
+  architecture: ArchNode[];
+  socials: SocialLink[];
+  email: string;
+  resumeUrl: string;
+  leetcodeUsername: string;
+  leetcodeUrl: string;
+}
+
+export const profileData: ProfileData = {
   name: "Kamesh Burde",
-  title: "Senior full stack engineer",
-  intro:
-    "I lead a team of 10 engineers at Infosys, building web platforms from micro-frontends down to the services and AWS infrastructure behind them. After hours I make browser games.",
+  title: "Senior Software Engineer · Full Stack & Cloud",
+  tagline:
+    "I turn ideas into scalable, production-ready software. Engineering elegant systems across frontend, backend, and cloud.",
+  experienceYears: "7+",
+  company: "Infosys",
+  companyRole: "Specialist Programmer",
   location: "Bangalore, India",
   availability: "Open to opportunities",
+  education: "B.Tech, Mathematics and Computing — IIT Guwahati (2014–2018)",
+
+  navLinks: [
+    { href: "#about", label: "About" },
+    { href: "#skills", label: "Skills" },
+    { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
+    { href: "#architecture", label: "Architecture" },
+    { href: "#activity", label: "Activity" },
+    { href: "#contact", label: "Contact" },
+  ],
+
+  statusRows: [
+    { k: "Experience", v: "7+ Years" },
+    { k: "Focus", v: "Full Stack Engineering" },
+    { k: "Cloud", v: "AWS" },
+    { k: "Frontend", v: "React / Next.js / Angular" },
+    { k: "Backend", v: "Java / Node.js" },
+    { k: "Architecture", v: "Microservices / Micro-Frontends" },
+    { k: "Location", v: "Bangalore, India" },
+    { k: "Status", v: "Open to opportunities" },
+  ],
+
+  counters: [
+    { label: "Years experience", target: 7, suffix: "+" },
+    { label: "Core technologies", target: 20, suffix: "+" },
+    { label: "Architecture patterns", target: 3 },
+    { label: "Engineers led", target: 10 },
+  ],
+
+  currentFocus: {
+    headline:
+      "Building scalable full-stack platforms across React, Next.js, Angular and Spring Boot services on AWS — leading a team of 10 engineers.",
+    techLine: "React · Next.js · Angular · Node.js · Java · Spring Boot · AWS",
+  },
+
+  about: {
+    paragraphs: [
+      "Senior Full Stack Engineer with 7+ years of experience delivering enterprise-scale applications using React, Next.js, Angular, Java, Spring Boot, Node.js and AWS — with particular depth in micro-frontend architecture, system design and performance optimization.",
+      "At Infosys I lead a team of 10 engineers across the Equinox platform suite — from module-federated frontends to the microservices and cloud infrastructure behind them — conducting code reviews, mentoring, and turning architectural decisions into software that ships reliably.",
+      "B.Tech in Mathematics and Computing from IIT Guwahati (2014–2018).",
+    ],
+  },
+
+  skillGroups: [
+    {
+      name: "Frontend",
+      skills: [
+        { name: "React.js", level: "Advanced", used: "Woodside Energy automation platform, Infosys Equinox suite" },
+        { name: "Next.js", level: "Advanced", used: "Infosys Equinox Ultra Storefront" },
+        { name: "Angular", level: "Proficient", used: "Infosys Equinox analytics dashboards" },
+        { name: "JavaScript / TypeScript", level: "Advanced", used: "Core language across all frontend work" },
+        { name: "Redux", level: "Proficient", used: "State management across dashboard applications" },
+        { name: "Material UI", level: "Advanced", used: "Custom components for Woodside Energy, enterprise dashboards" },
+      ],
+    },
+    {
+      name: "Backend",
+      skills: [
+        { name: "Java", level: "Advanced", used: "Enterprise platform services at Infosys" },
+        { name: "Spring Boot", level: "Advanced", used: "Enterprise microservices" },
+        { name: "Node.js / Express", level: "Advanced", used: "Internal APIs and platform services" },
+        { name: "REST APIs", level: "Advanced", used: "All backend integration work" },
+      ],
+    },
+    {
+      name: "Cloud & DevOps",
+      skills: [
+        { name: "AWS EC2 / S3 / Lambda", level: "Proficient", used: "Application hosting, storage & event-driven tasks" },
+        { name: "Docker", level: "Proficient", used: "Containerized service deployment" },
+        { name: "Jenkins / GitHub Actions", level: "Proficient", used: "CI/CD pipelines" },
+      ],
+    },
+    {
+      name: "Database",
+      skills: [
+        { name: "MongoDB", level: "Proficient", used: "Website builder & content-driven platforms" },
+        { name: "MySQL", level: "Proficient", used: "Enterprise relational data" },
+        { name: "PostgreSQL", level: "Proficient", used: "Enterprise relational data" },
+      ],
+    },
+    {
+      name: "Architecture",
+      skills: [
+        { name: "Microservices", level: "Advanced", used: "Enterprise platform suite" },
+        { name: "Micro Frontends", level: "Advanced", used: "Infosys Equinox Ultra Storefront" },
+        { name: "Module Federation", level: "Advanced", used: "Shared-shell frontend architecture" },
+      ],
+    },
+    {
+      name: "Data & Visualization",
+      skills: [
+        { name: "Esri Maps", level: "Proficient", used: "Woodside Energy geospatial platform" },
+        { name: "DataGrid", level: "Proficient", used: "Large-dataset rendering, Woodside Energy" },
+        { name: "Highcharts", level: "Proficient", used: "Analytics dashboards, Infosys Equinox" },
+      ],
+    },
+    {
+      name: "Tools",
+      skills: [
+        { name: "Git / GitHub", level: "Advanced", used: "Daily version control & collaboration" },
+        { name: "Strapi CMS", level: "Proficient", used: "Infosys Equinox Ultra Storefront content layer" },
+        { name: "Data Structures & Algorithms", level: "Proficient", used: "Problem-solving & interviews" },
+      ],
+    },
+  ],
+
+  experience: [
+    {
+      role: "Specialist Programmer",
+      company: "Infosys",
+      period: "Jul 2018 — Present",
+      description:
+        "Leading a team of 10 engineers delivering enterprise-scale applications across frontend, backend and cloud — spanning system architecture, micro-frontend composition and performance optimization on the Equinox platform suite.",
+      achievements: [
+        "Led a team of 10 engineers delivering enterprise applications",
+        "Built cloud-native solutions on AWS EC2, S3 and Lambda",
+        "Conducted code reviews and mentored engineers",
+        "Received multiple Outstanding Performance Ratings, client appreciation emails and Employee of the Year awards",
+      ],
+      tech: ["React", "Next.js", "Angular", "Node.js", "Java", "Spring Boot", "AWS", "Microservices"],
+    },
+  ],
+
+  projects: [
+    {
+      id: "woodside-energy",
+      title: "Woodside Energy — Geophysics Automation Platform",
+      description:
+        "An automation platform for geophysicists, built to streamline geospatial data workflows with heavy interactive visualization.",
+      badges: ["Data Visualization", "Enterprise"],
+      techLine: "React · TypeScript · Material UI · Esri Maps · DataGrid · Highcharts",
+      detail: [
+        { k: "Overview", v: "An automation platform for geophysicists at Woodside Energy, built to streamline geospatial data workflows." },
+        { k: "Architecture", v: "React/TypeScript frontend with custom Material UI components, Esri Maps for geospatial rendering and Highcharts for data visualization." },
+        { k: "My contribution", v: "Built custom Material UI components, enhanced Esri Maps with DataGrid integration, implemented Highcharts visualizations and optimized rendering of large datasets." },
+        { k: "Challenge", v: "Rendering and interacting with large geospatial datasets without degrading performance." },
+        { k: "Impact", v: "Gave geophysicists a faster, more responsive automation workflow for large-scale datasets." },
+      ],
+      githubUrl: "https://github.com/knive35",
+    },
+    {
+      id: "equinox-ultra-storefront",
+      title: "Infosys Equinox Ultra Storefront",
+      description:
+        "A white-labelled micro-frontend e-commerce storefront platform enabling multiple brands to ship independently.",
+      badges: ["Micro Frontend", "E-Commerce"],
+      techLine: "Next.js · React · Module Federation · Strapi CMS · REST APIs",
+      detail: [
+        { k: "Overview", v: "A white-labelled micro-frontend e-commerce storefront platform enabling multiple brands to ship independently." },
+        { k: "Architecture", v: "Next.js/React micro-frontend shell with Module Federation, backed by a Strapi CMS content pipeline and enterprise REST APIs." },
+        { k: "My contribution", v: "Integrated Strapi CMS, implemented reusable components, semantic URLs, dynamic SEO and plugin integrations." },
+        { k: "Challenge", v: "Giving each brand storefront independent deployability without breaking the shared UI contract or SEO." },
+        { k: "Impact", v: "Enabled multiple brand storefronts to ship from one codebase with dynamic SEO and independent release cycles." },
+      ],
+      githubUrl: "https://github.com/knive35",
+    },
+    {
+      id: "infosys-equinox",
+      title: "Infosys Equinox",
+      description:
+        "The core Infosys Equinox platform: analytics dashboards, reporting modules and a drag-and-drop website builder.",
+      badges: ["Analytics", "Full Stack"],
+      techLine: "React · Angular · Material UI · Highcharts · Spring Boot",
+      detail: [
+        { k: "Overview", v: "The core Infosys Equinox platform: analytics dashboards, reporting modules and a drag-and-drop website builder." },
+        { k: "Architecture", v: "React and Angular frontends with Highcharts visualizations, Material UI components and Spring Boot services." },
+        { k: "My contribution", v: "Built analytics dashboards, reporting modules and drag-and-drop website builder functionality; improved performance through lazy loading and reusable components." },
+        { k: "Challenge", v: "Keeping a large, feature-rich enterprise dashboard fast and maintainable as functionality grew." },
+        { k: "Impact", v: "Improved frontend performance through lazy loading and a reusable component library adopted across the platform." },
+      ],
+      githubUrl: "https://github.com/knive35",
+    },
+  ],
+
+  architecture: [
+    { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },
+    { name: "API Gateway", tooltip: "Single entry point routing frontend requests to the right backend service." },
+    { name: "Spring Boot Services", tooltip: "Java microservices handling business logic, each owning its own domain." },
+    { name: "Data Layer", tooltip: "MongoDB, MySQL and PostgreSQL — storage tuned to each service's needs." },
+    { name: "AWS (EC2 / S3 / Lambda)", tooltip: "Hosting, storage and event-driven compute underneath the services." },
+  ],
+
+  socials: [
+    { name: "GitHub", url: "https://github.com/knive35", iconName: "github" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/kamesh35/", iconName: "linkedin" },
+    { name: "Email", url: "mailto:kameshburde35@gmail.com", iconName: "mail" },
+  ],
+
   email: "kameshburde35@gmail.com",
   resumeUrl: "/resume.pdf",
-  githubUsername: "knive35",
-  githubUrl: "https://github.com/knive35",
-  linkedinUrl: "https://www.linkedin.com/in/kamesh35/",
   leetcodeUsername: "burde",
   leetcodeUrl: "https://leetcode.com/u/burde/",
 };
-
-export const navLinks = [
-  { href: "#projects", label: "Projects" },
-  { href: "#work", label: "Client work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
-
-/** The large project at the top of the projects section. */
-export const featuredProject: PersonalProject = {
-  repo: "squarehold",
-  title: "Game Gallery",
-  liveUrl: "https://squarehold.onrender.com",
-  year: "2026",
-  description:
-    "A hub of online multiplayer games that run in the browser. Create a room, share the link and play, with no accounts. Each game is a self-contained folder with its own rules, server logic and tests, and the gallery picks up new ones automatically.",
-  tech: ["Node.js", "Express", "Socket.IO", "JavaScript"],
-};
-
-/** Smaller projects. Any other public, non-fork repository is listed below these automatically. */
-export const personalProjects: PersonalProject[] = [
-  {
-    repo: "profile-website",
-    title: "This website",
-    year: "2026",
-    description: "My portfolio, with project and LeetCode data that refreshes every hour.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    repo: "nextwork-web-project",
-    title: "Java build pipeline on AWS",
-    year: "2025",
-    description:
-      "A small Java web app used to practise AWS delivery: a build spec that pulls dependencies from CodeArtifact and packages a WAR with Maven.",
-    tech: ["Java", "Maven", "AWS CodeArtifact"],
-  },
-  {
-    repo: "ekart-ui",
-    title: "Ekart",
-    year: "2020",
-    description: "A shopping site front end with a product carousel, login, profile and cart pages.",
-    tech: ["Angular", "TypeScript", "Angular Material"],
-  },
-];
-
-export const clientProjects: ClientProject[] = [
-  {
-    title: "Woodside Energy geophysics platform",
-    summary: "An automation platform that streamlines geospatial data workflows for geophysicists.",
-    contribution:
-      "Built custom Material UI components, connected Esri Maps with DataGrid and added Highcharts visualizations.",
-    challenge: "Rendering and interacting with large geospatial datasets without slowing down.",
-    impact: "A faster, more responsive workflow for geophysicists working with large-scale datasets.",
-    tech: ["React", "TypeScript", "Material UI", "Esri Maps", "Highcharts"],
-  },
-  {
-    title: "Infosys Equinox Ultra Storefront",
-    summary: "A white-labelled e-commerce storefront built from micro-frontends.",
-    contribution:
-      "Integrated Strapi CMS and built reusable components, semantic URLs, dynamic SEO and plugin integrations.",
-    challenge: "Letting each brand deploy independently without breaking the shared interface or its SEO.",
-    impact: "Multiple brand storefronts ship from one codebase on independent release cycles.",
-    tech: ["Next.js", "React", "Module Federation", "Strapi CMS"],
-  },
-  {
-    title: "Infosys Equinox",
-    summary: "The core commerce platform: analytics dashboards, reporting and a drag-and-drop website builder.",
-    contribution: "Built the dashboards, reporting modules and website builder features.",
-    challenge: "Keeping a large enterprise dashboard fast and maintainable as it grew.",
-    impact: "Better frontend performance through lazy loading and a component library reused across the platform.",
-    tech: ["React", "Angular", "Material UI", "Highcharts", "Spring Boot"],
-  },
-];
-
-export const architecture = [
-  { name: "Micro-frontends", detail: "React and Next.js modules, deployed independently and composed at runtime with Module Federation." },
-  { name: "API gateway", detail: "One entry point that routes each request to the right service." },
-  { name: "Spring Boot services", detail: "Java microservices, each owning its own domain." },
-  { name: "Data layer", detail: "MongoDB, MySQL and PostgreSQL, chosen to suit each service." },
-  { name: "AWS", detail: "EC2, S3 and Lambda for hosting, storage and event-driven work." },
-];
-
-export const experience = {
-  role: "Specialist Programmer",
-  company: "Infosys",
-  period: "July 2018 to present",
-  points: [
-    "Lead a team of 10 engineers delivering enterprise applications across frontend, backend and cloud.",
-    "Build cloud-native solutions on AWS EC2, S3 and Lambda.",
-    "Review code and mentor engineers.",
-    "Received multiple Employee of the Year awards, Outstanding performance ratings and client appreciation emails.",
-  ],
-};
-
-export const education = {
-  degree: "B.Tech, Mathematics and Computing",
-  school: "IIT Guwahati",
-  period: "2014 to 2018",
-};
-
-export const skillGroups = [
-  { name: "Frontend", skills: ["React", "Next.js", "Angular", "TypeScript", "JavaScript", "Redux", "Material UI"] },
-  { name: "Backend", skills: ["Java", "Spring Boot", "Node.js", "Express", "REST APIs"] },
-  { name: "Architecture", skills: ["Micro-frontends", "Microservices", "Module Federation"] },
-  { name: "Cloud and delivery", skills: ["AWS EC2, S3 and Lambda", "Docker", "Jenkins", "GitHub Actions"] },
-  { name: "Data", skills: ["MongoDB", "MySQL", "PostgreSQL", "Esri Maps", "Highcharts", "DataGrid"] },
-  { name: "Tools", skills: ["Git", "Strapi CMS", "Data structures and algorithms"] },
-];

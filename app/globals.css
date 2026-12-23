@@ -2,59 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light dark;
-  --page: #ffffff;
-  --ink: #14162a;
-  --muted: #53566e;
-  --line: #d9dbe6;
-  --link: #2138c9;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #11142b;
-    --ink: #f1f2fa;
-    --muted: #b0b4cf;
-    --line: #343960;
-    --link: #a9b6ff;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
 }
 
 body {
-  background: var(--page);
-  color: var(--ink);
-  font-family: var(--font-grotesk), system-ui, sans-serif;
-  overflow-x: clip;
+  margin: 0;
+  background: #f2f2f3;
+  color: #1d1f20;
+  font-family: var(--font-barlow), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-:focus-visible {
-  outline: 3px solid #ffc93c;
-  outline-offset: 3px;
+::selection {
+  background: rgba(89, 128, 166, .3);
 }
 
-@layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
-  }
-  .section {
-    @apply wrap py-16 sm:py-24;
-  }
-  .heading {
-    @apply text-[clamp(32px,4.5vw,48px)] font-extrabold leading-[1.05] tracking-tight;
-  }
-  .arrow-link {
-    @apply inline-flex min-h-11 items-center gap-1.5 font-semibold text-link underline decoration-2 underline-offset-4 hover:no-underline;
-  }
+a {
+  color: #416180;
+}
+a:hover {
+  color: #5980a6;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.grid-bg {
+  position: relative;
+  background: #f2f2f3;
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(29, 31, 32, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 31, 32, .05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Blueprint corner registration marks */
+.blueprint {
+  position: relative;
+}
+.blueprint > .corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  color: rgba(29, 31, 32, .55);
+}
+.blueprint > .corner::before,
+.blueprint > .corner::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.blueprint > .corner::before { left: 5px; top: 0; width: 1px; height: 100%; }
+.blueprint > .corner::after { top: 5px; left: 0; width: 100%; height: 1px; }
+.blueprint > .corner.tl { top: -6px; left: -6px; }
+.blueprint > .corner.tr { top: -6px; right: -6px; }
+.blueprint > .corner.bl { bottom: -6px; left: -6px; }
+.blueprint > .corner.br { bottom: -6px; right: -6px; }
+
+@keyframes kc-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(89, 128, 166, .5); }
+  70% { box-shadow: 0 0 0 7px rgba(89, 128, 166, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(89, 128, 166, 0); }
+}
+
+@keyframes kc-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 31, 32, .2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 31, 32, .35);
 }
