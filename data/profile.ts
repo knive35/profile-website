@@ -390,6 +390,13 @@ export const profileData: ProfileData = {
       linkLabel: "Watch the series",
       feed: { playlistId: "PLcfEt8nvWSpU" },
     },
+    {
+      name: "Books in Motion",
+      description: "Animated explainers of big ideas from books.",
+      url: "https://www.youtube.com/@dobetterbebetter-1",
+      linkLabel: "Visit channel",
+      feed: { channelId: "UCRkaFq7oWfnJvQbgBBGwY5Q" },
+    },
   ],
 
   architecture: [

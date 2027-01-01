@@ -724,7 +724,7 @@ footer {
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(170px, 30svh, 300px);
+  height: clamp(170px, 26svh, 300px);
   margin: 0 -4px 16px;
   overflow: hidden;
   border-radius: 12px;
