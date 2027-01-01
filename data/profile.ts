@@ -77,7 +77,7 @@ export interface GitHubProject {
   title: string;
   description: string;
   techLine: string;
-  preview: "games" | "site" | "ekart" | "pipeline" | "days";
+  preview: "games" | "site" | "pipeline" | "days";
   repoUrl: string;
   repoLabel?: string;
   liveUrl?: string;
@@ -350,14 +350,6 @@ export const profileData: ProfileData = {
         techLine: "Next.js · React · TypeScript",
         preview: "site",
         repoUrl: "https://github.com/knive35/profile-website",
-      },
-      {
-        title: "Ekart",
-        description:
-          "The start of a shopping site, with a product carousel, search bar and sign-in page. Cart and profile are still to come.",
-        techLine: "Angular · TypeScript · Angular Material",
-        preview: "ekart",
-        repoUrl: "https://github.com/knive35/ekart-ui",
       },
       {
         title: "Java build pipeline on AWS",

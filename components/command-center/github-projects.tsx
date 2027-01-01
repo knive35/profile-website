@@ -4,8 +4,8 @@ import { ProjectPreview } from "./project-preview";
 export function GitHubProjects() {
   return (
     <section id="github" className="band">
-      <h2>Everything on my GitHub</h2>
-      <p className="lead">All my public projects, with a look inside each one.</p>
+      <h2>On my GitHub</h2>
+      <p className="lead">Public projects, with a look inside each one.</p>
       <div className="repos">
         {profileData.github.projects.map((project) => (
           <article key={project.repoUrl} className="repo">

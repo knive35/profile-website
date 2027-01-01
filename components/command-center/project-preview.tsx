@@ -40,12 +40,6 @@ export function ProjectPreview({ kind }: { kind: GitHubProject["preview"] }) {
           <img src="/previews/site.jpg" alt="A scroll through this portfolio" loading="lazy" />
         </div>
       );
-    case "ekart":
-      return (
-        <div className="preview">
-          <img src="/previews/ekart.jpg" alt="Ekart sign-in page" loading="lazy" />
-        </div>
-      );
     case "pipeline":
       return (
         <div className="preview preview-pipeline" role="img" aria-label="Build steps: get token, compile, package, war file">
