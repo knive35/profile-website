@@ -93,11 +93,6 @@ export interface YouTubeChannel {
   feed: { playlistId: string } | { channelId: string };
 }
 
-export interface ArchNode {
-  name: string;
-  tooltip: string;
-}
-
 export interface ProfileData {
   name: string;
   title: string;
@@ -120,7 +115,6 @@ export interface ProfileData {
   projects: ProjectItem[];
   github: { username: string; url: string; projects: GitHubProject[] };
   youtube: YouTubeChannel[];
-  architecture: ArchNode[];
   socials: SocialLink[];
   email: string;
   resumeUrl: string;
@@ -148,7 +142,6 @@ export const profileData: ProfileData = {
     { href: "#projects", label: "Projects" },
     { href: "#github", label: "GitHub" },
     { href: "#youtube", label: "YouTube" },
-    { href: "#architecture", label: "How I build" },
     { href: "#activity", label: "Activity" },
     { href: "#contact", label: "Contact" },
   ],
@@ -397,14 +390,6 @@ export const profileData: ProfileData = {
       linkLabel: "Visit channel",
       feed: { channelId: "UCRkaFq7oWfnJvQbgBBGwY5Q" },
     },
-  ],
-
-  architecture: [
-    { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },
-    { name: "API Gateway", tooltip: "Single entry point routing frontend requests to the right backend service." },
-    { name: "Spring Boot Services", tooltip: "Java microservices handling business logic, each owning its own domain." },
-    { name: "Data Layer", tooltip: "MongoDB, MySQL and PostgreSQL, with storage tuned to each service's needs." },
-    { name: "AWS (EC2 / S3 / Lambda)", tooltip: "Hosting, storage and event-driven compute underneath the services." },
   ],
 
   socials: [
