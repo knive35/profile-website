@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { profileData } from "@/data/profile";
 import { CommandPalette } from "./command-palette";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Nav() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -21,27 +22,18 @@ export function Nav() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 flex flex-wrap items-center gap-3 sm:gap-5 lg:gap-7 px-4 sm:px-6 lg:px-10 py-3.5 bg-paper/90 backdrop-blur-md border-b border-divider">
-        <a href="#home" className="font-heading font-bold text-lg tracking-tight text-ink no-underline mr-auto">
-          K. BURDE <span className="text-accent">/</span> CMD
+      <nav className="nav">
+        <a href="#home" className="nav-logo">
+          {profileData.name}
         </a>
-        <div className="flex flex-wrap gap-3 sm:gap-4 lg:gap-5">
+        <div className="nav-links">
           {profileData.navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13px] no-underline text-ink uppercase tracking-wider font-heading font-semibold hover:text-accent"
-            >
+            <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
         </div>
-        <button
-          onClick={() => setPaletteOpen(true)}
-          className="flex items-center gap-1.5 font-heading font-semibold text-xs px-2.5 py-1.5 border border-divider bg-transparent text-ink cursor-pointer hover:bg-ink/5"
-        >
-          SEARCH <span className="border border-ink/30 px-1 text-[11px]">⌘K</span>
-        </button>
+        <ThemeToggle />
       </nav>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>

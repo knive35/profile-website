@@ -1,51 +1,117 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profileData } from "@/data/profile";
-import { CornerMarks } from "./corner-marks";
-import { ProjectModal } from "./project-modal";
+import { onceInView, prefersStill } from "@/lib/stage";
 
-export function Projects() {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active = profileData.projects.find((p) => p.id === activeId) ?? null;
+const CELLS = 16;
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const projects = profileData.projects;
+
+/** A row of letters that flip like an old airport board. Change `run` to flip them again. */
+function FlapText({ text, run }: { text: string; run: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveId(null);
+    if (run === 0 || prefersStill()) return;
+    const cells = [...ref.current!.children] as HTMLElement[];
+    const timers = cells.map((cell, i) => {
+      const final = text[i] ?? " ";
+      let left = 4 + (i % 3) + Math.floor(Math.random() * 4);
+      const timer = window.setInterval(() => {
+        cell.textContent = left > 0 ? LETTERS[Math.floor(Math.random() * LETTERS.length)] : final;
+        cell.animate([{ transform: "perspective(200px) rotateX(-85deg)" }, { transform: "none" }], { duration: 70 });
+        if (left-- <= 0) clearInterval(timer);
+      }, 75);
+      return timer;
+    });
+    return () => {
+      timers.forEach(clearInterval);
+      cells.forEach((cell, i) => (cell.textContent = text[i] ?? " "));
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  }, [run, text]);
+
+  return (
+    <span ref={ref} className="flaps" aria-hidden="true">
+      {Array.from({ length: CELLS }, (_, i) => (
+        <span key={i}>{text[i] ?? " "}</span>
+      ))}
+    </span>
+  );
+}
+
+export function Projects() {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [runs, setRuns] = useState(() => projects.map(() => 0));
+  const project = projects[active];
+
+  const flip = (index: number) => setRuns((now) => now.map((n, i) => (i === index ? n + 1 : n)));
+
+  useEffect(() => {
+    const timers: number[] = [];
+    const cleanup = onceInView(boardRef.current!, () => {
+      projects.forEach((_, i) => timers.push(window.setTimeout(() => flip(i), i * 220)));
+    });
+    return () => {
+      cleanup();
+      timers.forEach(clearTimeout);
+    };
   }, []);
 
   return (
-    <section id="projects" className="py-[52px] border-t border-divider">
-      <div className="flex items-baseline gap-3 mb-6">
-        <span className="font-heading text-[13px] text-accent tracking-widest">04</span>
-        <h2 className="m-0 font-heading text-[clamp(26px,3vw,34px)] text-ink">Featured projects</h2>
-      </div>
-      <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-        {profileData.projects.map((p) => (
-          <div
+    <section id="projects" className="band">
+      <h2>Featured projects</h2>
+      <p className="lead">Tap a project to print its boarding pass.</p>
+      <div ref={boardRef} className="dark board">
+        {projects.map((p, i) => (
+          <button
             key={p.id}
-            className="blueprint border border-divider p-[22px] cursor-pointer transition-shadow hover:shadow-lg"
-            onClick={() => setActiveId(p.id)}
+            aria-label={p.title}
+            aria-pressed={i === active}
+            onClick={() => {
+              setActive(i);
+              flip(i);
+            }}
           >
-            <CornerMarks />
-            <div className="flex gap-1.5 mb-3.5 flex-wrap">
-              {p.badges.map((b) => (
-                <span key={b} className="text-[10.5px] tracking-wide uppercase px-2 py-1 border border-accent text-accent-700">
-                  {b}
-                </span>
-              ))}
-            </div>
-            <div className="font-heading font-bold text-xl mb-2 text-ink">{p.title}</div>
-            <p className="m-0 mb-3.5 text-[13.5px] leading-relaxed text-ink/75">{p.description}</p>
-            <div className="text-[11px] text-ink/50 font-heading tracking-wide">{p.techLine}</div>
-            <div className="mt-3.5 text-xs font-semibold text-accent-700">View details →</div>
-          </div>
+            <FlapText text={p.boardName} run={runs[i]} />
+            <span className="gate">{p.gate}</span>
+          </button>
         ))}
       </div>
-      {active && <ProjectModal project={active} onClose={() => setActiveId(null)} />}
+      <div className="printer" />
+      <div className="printout" aria-live="polite">
+        <article key={project.id} className="pass">
+          <div>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <dl>
+              {project.detail
+                .filter((d) => d.k !== "Overview")
+                .map((d) => (
+                  <div key={d.k}>
+                    <dt>{d.k}</dt>
+                    <dd>{d.v}</dd>
+                  </div>
+                ))}
+            </dl>
+          </div>
+          <dl>
+            <div>
+              <dt>Passenger</dt>
+              <dd>You</dd>
+            </div>
+            <div>
+              <dt>Gate</dt>
+              <dd>{project.gate}</dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>{project.techLine.split(" · ").join(", ")}</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
     </section>
   );
 }
