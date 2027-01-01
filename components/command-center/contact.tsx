@@ -20,28 +20,30 @@ export function Contact() {
   return (
     <section id="contact" className="band">
       <h2>Let’s build something meaningful</h2>
-      <Globe />
       <div className="contact">
-        <ul>
-          <li>
-            <a href={`mailto:${profileData.email}`}>{profileData.email}</a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/kamesh35/" target="_blank" rel="noreferrer">
-              linkedin.com/in/kamesh35
-            </a>
-          </li>
-          <li>
-            <a href={profileData.github.url} target="_blank" rel="noreferrer">
-              github.com/{profileData.github.username}
-            </a>
-          </li>
-          <li>
-            <a href={profileData.resumeUrl} target="_blank" rel="noreferrer">
-              Resume (PDF)
-            </a>
-          </li>
-        </ul>
+        <div>
+          <Globe />
+          <ul>
+            <li>
+              <a href={`mailto:${profileData.email}`}>{profileData.email}</a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/kamesh35/" target="_blank" rel="noreferrer">
+                linkedin.com/in/kamesh35
+              </a>
+            </li>
+            <li>
+              <a href={profileData.github.url} target="_blank" rel="noreferrer">
+                github.com/{profileData.github.username}
+              </a>
+            </li>
+            <li>
+              <a href={profileData.resumeUrl} target="_blank" rel="noreferrer">
+                Resume (PDF)
+              </a>
+            </li>
+          </ul>
+        </div>
         <form onSubmit={submit}>
           <label>
             Name

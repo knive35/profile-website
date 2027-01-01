@@ -1,5 +1,6 @@
 import { profileData } from "@/data/profile";
 import { Nav } from "@/components/command-center/nav";
+import { SmoothScroll } from "@/components/command-center/smooth-scroll";
 import { Hero } from "@/components/command-center/hero";
 import { About } from "@/components/command-center/about";
 import { Skills } from "@/components/command-center/skills";
@@ -14,6 +15,7 @@ import { Contact } from "@/components/command-center/contact";
 export default function Page() {
   return (
     <>
+      <SmoothScroll />
       <Nav />
       <Hero />
       <main>
