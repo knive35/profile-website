@@ -2,7 +2,6 @@ import { profileData } from "@/data/profile";
 import { getGitHubContributions, getMergedPullRequests } from "@/lib/github";
 import { timeAgo } from "@/lib/time-ago";
 import { ActivityGrid } from "./activity-grid";
-import { CornerMarks } from "./corner-marks";
 
 export async function GitHubActivity() {
   const { username, url } = profileData.github;
@@ -12,54 +11,36 @@ export async function GitHubActivity() {
   ]);
 
   return (
-    <div className={`mt-5 grid grid-cols-1 gap-5 ${pullRequests.length > 0 ? "lg:grid-cols-[1.5fr_1fr]" : ""}`}>
-      {contributions ? (
-        <div className="blueprint border border-divider p-[22px] min-w-0">
-          <CornerMarks />
-          <div className="flex justify-between items-baseline mb-3.5 flex-wrap gap-1">
-            <div className="font-heading text-[11px] tracking-widest uppercase text-ink/55">GitHub activity</div>
-            <div className="font-heading text-[10.5px] text-ink/40">
-              {contributions.total} contributions in the last year
-            </div>
-          </div>
-          <ActivityGrid calendar={contributions.calendar} unit="contribution" />
-          <div className="mt-4 text-[11px] text-ink/55 font-heading">
-            <a href={url} target="_blank" rel="noreferrer">
-              View full GitHub profile ↗
-            </a>
-          </div>
-        </div>
-      ) : (
-        <div className="border border-divider p-[22px] text-sm text-ink/60">
-          Live GitHub sync is unavailable right now.{" "}
-          <a href={url} target="_blank" rel="noreferrer">
-            View profile directly ↗
-          </a>
-        </div>
-      )}
-
+    <>
+      <div className={pullRequests.length > 0 ? "card" : "card card-wide"}>
+        <h3>GitHub</h3>
+        {contributions ? (
+          <>
+            <p>{contributions.total} contributions in the last year</p>
+            <ActivityGrid calendar={contributions.calendar} unit="contribution" />
+          </>
+        ) : (
+          <p>Live GitHub numbers aren’t available right now.</p>
+        )}
+        <a href={url} target="_blank" rel="noreferrer">
+          View GitHub profile
+        </a>
+      </div>
       {pullRequests.length > 0 && (
-        <div className="border border-divider p-[22px] min-w-0">
-          <div className="font-heading text-[11px] tracking-widest uppercase text-ink/55 mb-3.5">
-            Latest on GitHub
-          </div>
-          <div className="flex flex-col gap-2.5">
+        <div className="card">
+          <h3>Latest merged pull requests</h3>
+          <ul className="recent">
             {pullRequests.map((pr) => (
-              <a
-                key={pr.url}
-                href={pr.url}
-                title={`${pr.repo}: ${pr.title}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex justify-between gap-3 text-[13px] no-underline text-ink hover:text-accent"
-              >
-                <span className="truncate">{pr.title}</span>
-                <span className="flex-none text-ink/45 text-[11px] font-heading">{timeAgo(pr.timestamp)}</span>
-              </a>
+              <li key={pr.url}>
+                <a href={pr.url} title={`${pr.repo}: ${pr.title}`} target="_blank" rel="noreferrer">
+                  {pr.title}
+                </a>
+                <span>{timeAgo(pr.timestamp)}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </div>
+    </>
   );
 }
