@@ -84,6 +84,14 @@ export interface GitHubProject {
   liveLabel?: string;
 }
 
+export interface YouTubeChannel {
+  name: string;
+  description: string;
+  url: string;
+  /** Starts with UC. Used to load the newest videos. */
+  channelId: string;
+}
+
 export interface ArchNode {
   name: string;
   tooltip: string;
@@ -110,6 +118,7 @@ export interface ProfileData {
   experience: ExperienceItem[];
   projects: ProjectItem[];
   github: { username: string; url: string; projects: GitHubProject[] };
+  youtube: YouTubeChannel[];
   architecture: ArchNode[];
   socials: SocialLink[];
   email: string;
@@ -370,6 +379,8 @@ export const profileData: ProfileData = {
       },
     ],
   },
+
+  youtube: [],
 
   architecture: [
     { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },
