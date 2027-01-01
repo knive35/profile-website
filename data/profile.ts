@@ -88,8 +88,9 @@ export interface YouTubeChannel {
   name: string;
   description: string;
   url: string;
-  /** Starts with UC. Used to load the newest videos. */
-  channelId: string;
+  linkLabel: string;
+  /** Where the video list comes from: a playlist (in its own order) or a channel (newest first). */
+  feed: { playlistId: string } | { channelId: string };
 }
 
 export interface ArchNode {
@@ -146,6 +147,7 @@ export const profileData: ProfileData = {
     { href: "#awards", label: "Awards" },
     { href: "#projects", label: "Projects" },
     { href: "#github", label: "GitHub" },
+    { href: "#youtube", label: "YouTube" },
     { href: "#architecture", label: "How I build" },
     { href: "#activity", label: "Activity" },
     { href: "#contact", label: "Contact" },
@@ -380,7 +382,15 @@ export const profileData: ProfileData = {
     ],
   },
 
-  youtube: [],
+  youtube: [
+    {
+      name: "8 Bits Deep",
+      description: "Short, visual lessons on React and frontend system design. Start with React Explained, a series of 30.",
+      url: "https://www.youtube.com/playlist?list=PLcfEt8nvWSpU",
+      linkLabel: "Watch the series",
+      feed: { playlistId: "PLcfEt8nvWSpU" },
+    },
+  ],
 
   architecture: [
     { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },

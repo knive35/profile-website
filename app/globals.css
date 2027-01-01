@@ -715,6 +715,7 @@ footer {
   background: var(--card);
 }
 
+.channel > div { display: flex; flex: 1; flex-direction: column; }
 .channel .recent { margin-bottom: 18px; }
 .channel .recent a { font-weight: 600; }
 .channel .btn { align-self: flex-start; margin-top: auto; }
@@ -756,6 +757,20 @@ footer {
 }
 
 .screen:hover .play { transform: scale(1.12); }
+
+/* A single channel uses the full width, with its video beside the text. */
+@media (min-width: 861px) {
+  .channel:only-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .channel:only-child .screen { height: clamp(280px, 46svh, 420px); margin: 0; }
+}
 
 /* ---------- How I build ---------- */
 .system { display: flex; }
