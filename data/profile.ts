@@ -84,6 +84,15 @@ export interface GitHubProject {
   liveLabel?: string;
 }
 
+export interface YouTubeChannel {
+  name: string;
+  description: string;
+  url: string;
+  linkLabel: string;
+  /** Where the video list comes from: a playlist (in its own order) or a channel (newest first). */
+  feed: { playlistId: string } | { channelId: string };
+}
+
 export interface ArchNode {
   name: string;
   tooltip: string;
@@ -110,6 +119,7 @@ export interface ProfileData {
   experience: ExperienceItem[];
   projects: ProjectItem[];
   github: { username: string; url: string; projects: GitHubProject[] };
+  youtube: YouTubeChannel[];
   architecture: ArchNode[];
   socials: SocialLink[];
   email: string;
@@ -137,6 +147,7 @@ export const profileData: ProfileData = {
     { href: "#awards", label: "Awards" },
     { href: "#projects", label: "Projects" },
     { href: "#github", label: "GitHub" },
+    { href: "#youtube", label: "YouTube" },
     { href: "#architecture", label: "How I build" },
     { href: "#activity", label: "Activity" },
     { href: "#contact", label: "Contact" },
@@ -370,6 +381,23 @@ export const profileData: ProfileData = {
       },
     ],
   },
+
+  youtube: [
+    {
+      name: "8 Bits Deep",
+      description: "Short, visual lessons on React and frontend system design. Start with React Explained, a series of 30.",
+      url: "https://www.youtube.com/playlist?list=PLcfEt8nvWSpU",
+      linkLabel: "Watch the series",
+      feed: { playlistId: "PLcfEt8nvWSpU" },
+    },
+    {
+      name: "Books in Motion",
+      description: "Animated explainers of big ideas from books.",
+      url: "https://www.youtube.com/@dobetterbebetter-1",
+      linkLabel: "Visit channel",
+      feed: { channelId: "UCRkaFq7oWfnJvQbgBBGwY5Q" },
+    },
+  ],
 
   architecture: [
     { name: "React / Next.js Micro-Frontends", tooltip: "Independently deployable UI modules composed at runtime via Module Federation." },

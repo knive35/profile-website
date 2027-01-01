@@ -20,8 +20,10 @@
 #skills { --bg: #7ce8dc; }
 #career { --bg: #ff9170; }
 #awards { --bg: #cdb8ff; }
+#resume { --bg: #d4f53c; }
 #projects { --bg: #3b4ff0; --ink: #fff; --mute: #dfe2ff; }
 #github { --bg: #fff3d6; }
+#youtube { --bg: #8fd0ff; }
 #architecture { --bg: #a8f0bd; }
 #activity { --bg: #ffb8d9; }
 #contact { --bg: #5a22d6; --ink: #fff; --mute: #e2d6ff; --card: #3d1499; }
@@ -41,8 +43,10 @@
 .night #skills { --bg: #053b3b; --heading: #5ff0e0; --card: #0a5453; }
 .night #career { --bg: #4a1712; --heading: #ff9170; }
 .night #awards { --bg: #33206b; --heading: #cdb8ff; }
+.night #resume { --bg: #2c3608; --heading: #d4f53c; }
 .night #projects { --bg: #111b66; --heading: #9fb0ff; }
 .night #github { --bg: #1c1138; --heading: #ffd23f; }
+.night #youtube { --bg: #0b2c4d; --heading: #8fd0ff; --card: #124270; }
 .night #architecture { --bg: #083a24; --heading: #8ff0ab; --card: #0f5537; }
 .night #activity { --bg: #4d1036; --heading: #ff9fce; --card: #6b1a4d; }
 .night #contact { --bg: #21085c; --heading: #c58bff; }
@@ -100,6 +104,8 @@ button,
 }
 
 .btn.solid { background: var(--ink); color: var(--bg); }
+.btn.resume-btn { border-color: #1b1040; background: #ff4f9a; color: #1b1040; }
+.btn.big { min-height: 58px; padding: 0 26px; font-size: 19px; }
 
 @media (hover: hover) {
   .btn:hover,
@@ -199,6 +205,14 @@ footer {
   margin-left: auto;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.nav .nav-resume {
+  padding: 0 18px;
+  border-radius: 99px;
+  background: #ff4f9a;
+  color: #1b1040;
+  line-height: 44px;
 }
 
 .theme-toggle {
@@ -494,6 +508,54 @@ footer {
   stroke-width: 3;
 }
 
+/* ---------- Resume ---------- */
+.resume-title { font-size: clamp(34px, 5vw, 62px); }
+.resume-lead { max-width: 40ch; margin-bottom: 22px; font-size: 20px; }
+.sheets { position: relative; max-width: 480px; margin: 12px auto; }
+
+/* Two blank pages behind the sheet. */
+.sheets::before,
+.sheets::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: #ff4f9a;
+  transform: rotate(-5deg);
+}
+
+.sheets::after { z-index: 0; background: #3b4ff0; transform: rotate(-1deg); }
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  padding: 30px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(27, 16, 64, 0.25);
+  color: #1b1040;
+  transform: rotate(3deg);
+  transition: transform 0.4s var(--ease);
+}
+
+.sheets:hover .sheet { transform: none; }
+.sheet h3 { font: 700 26px/1.2 var(--display); }
+.sheet p { padding-bottom: 14px; border-bottom: 3px solid #1b1040; font-weight: 600; }
+.sheet dl div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
+.sheet dt { color: #4a3f70; }
+.sheet dd { font-weight: 600; }
+.sheets.seen .sheet { animation: slide-in 0.9s var(--ease) backwards; }
+.sheets.seen dl div { animation: write 0.6s calc(0.5s + var(--i) * 0.16s) var(--ease) backwards; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(90px) rotate(12deg); }
+}
+
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 /* ---------- Featured projects ---------- */
 .board { display: grid; gap: 8px; padding: clamp(10px, 2.4vw, 24px); }
 
@@ -701,6 +763,75 @@ footer {
   6%, 90% { opacity: 1; transform: none; }
 }
 
+/* ---------- YouTube ---------- */
+.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.channel > div { display: flex; flex: 1; flex-direction: column; }
+.channel .recent { margin-bottom: 18px; }
+.channel .recent a { font-weight: 600; }
+.channel .btn { align-self: flex-start; margin-top: auto; }
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(170px, 26svh, 300px);
+  margin: 0 -4px 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1b1040;
+  color: #fff;
+  text-decoration: none;
+}
+
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.screen b { padding: 0 20px 90px; font: 700 24px/1.2 var(--display); text-align: center; }
+
+.play {
+  position: absolute;
+  top: calc(50% - 32px);
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ff4f9a;
+  animation: ping 2.2s infinite;
+  transition: transform 0.2s var(--ease);
+}
+
+.play::after {
+  content: "";
+  position: absolute;
+  inset: 20px 18px 20px 24px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.screen:hover .play { transform: scale(1.12); }
+
+/* A single channel uses the full width, with its video beside the text. */
+@media (min-width: 861px) {
+  .channel:only-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .channel:only-child .screen { height: clamp(280px, 46svh, 420px); margin: 0; }
+}
+
 /* ---------- How I build ---------- */
 .system { display: flex; }
 
@@ -834,11 +965,11 @@ footer {
 }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1260px) {
   :root { --nav-height: 98px; }
   .nav { flex-wrap: wrap; gap: 0 12px; padding-block: 6px 0; }
   .nav-links { order: 3; width: 100%; margin: 0; }
-  .theme-toggle { margin-left: auto; }
+  .nav-resume { margin-left: auto; }
 }
 
 @media (min-width: 861px) and (max-width: 1100px) {
@@ -851,7 +982,7 @@ footer {
 @media (max-width: 860px) {
   .band { padding-block: 44px; }
   .hero { padding-block: 24px 36px; }
-  .hero, .two, .activity, .contact, .repos { grid-template-columns: minmax(0, 1fr); }
+  .hero, .two, .activity, .contact, .repos, .channels { grid-template-columns: minmax(0, 1fr); }
   .console canvas { height: 300px; }
   .counters, .route-stops, .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .counters b { font-size: 32px; }
@@ -872,6 +1003,13 @@ footer {
 }
 
 @media (max-width: 620px) {
+  /* Only the moon or sun fits beside the Resume button. */
+  .theme-toggle { padding: 0 12px; }
+  .theme-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav .nav-resume { padding: 0 14px; }
+  .sheet { padding: 22px 18px; transform: rotate(1.5deg); }
+  .sheets::before { transform: rotate(-2.5deg); }
+  .sheet dl div { grid-template-columns: 76px minmax(0, 1fr); }
   .radar button { font-size: 14px; }
   .skill-groups div { grid-template-columns: minmax(0, 1fr); }
   .printout { padding-inline: 0; }
