@@ -1,6 +1,6 @@
 import { profileData } from "@/data/profile";
 import { Nav } from "@/components/command-center/nav";
-import { SmoothScroll } from "@/components/command-center/smooth-scroll";
+import { Scrolling } from "@/components/command-center/scrolling";
 import { Hero } from "@/components/command-center/hero";
 import { About } from "@/components/command-center/about";
 import { Skills } from "@/components/command-center/skills";
@@ -10,14 +10,13 @@ import { Resume } from "@/components/command-center/resume";
 import { Projects } from "@/components/command-center/projects";
 import { GitHubProjects } from "@/components/command-center/github-projects";
 import { YouTube } from "@/components/command-center/youtube";
-import { Architecture } from "@/components/command-center/architecture";
 import { Activity } from "@/components/command-center/activity";
 import { Contact } from "@/components/command-center/contact";
 
 export default function Page() {
   return (
     <>
-      <SmoothScroll />
+      <Scrolling />
       <Nav />
       <Hero />
       <main>
@@ -29,7 +28,6 @@ export default function Page() {
         <Projects />
         <GitHubProjects />
         <YouTube />
-        <Architecture />
         <Activity />
         <Contact />
       </main>

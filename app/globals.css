@@ -24,7 +24,6 @@
 #projects { --bg: #3b4ff0; --ink: #fff; --mute: #dfe2ff; }
 #github { --bg: #fff3d6; }
 #youtube { --bg: #8fd0ff; }
-#architecture { --bg: #a8f0bd; }
 #activity { --bg: #ffb8d9; }
 #contact { --bg: #5a22d6; --ink: #fff; --mute: #e2d6ff; --card: #3d1499; }
 
@@ -47,7 +46,6 @@
 .night #projects { --bg: #111b66; --heading: #9fb0ff; }
 .night #github { --bg: #1c1138; --heading: #ffd23f; }
 .night #youtube { --bg: #0b2c4d; --heading: #8fd0ff; --card: #124270; }
-.night #architecture { --bg: #083a24; --heading: #8ff0ab; --card: #0f5537; }
 .night #activity { --bg: #4d1036; --heading: #ff9fce; --card: #6b1a4d; }
 .night #contact { --bg: #21085c; --heading: #c58bff; }
 
@@ -247,6 +245,92 @@ footer {
 
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; }
+
+/* ---------- Section openings ----------
+   A menu link opens its section with its own animation (see lib/jump.ts). The old view stays underneath. */
+@property --open {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+[data-opening] .nav { view-transition-name: menu; }
+::view-transition-old(menu) { display: none; }
+::view-transition-new(menu) { animation: none; }
+[data-opening]::view-transition { background: #1b1040; }
+[data-opening]::view-transition-new(root) { animation: 0.8s var(--ease) both; }
+
+/* Home: an iris opens from the middle. */
+[data-opening="home"]::view-transition-new(root) { animation-name: open-iris; }
+@keyframes open-iris { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+
+/* About: a page slides up over the last one. */
+[data-opening="about"]::view-transition-new(root) { animation-name: open-rise; }
+[data-opening="about"]::view-transition-old(root) { animation: open-sink 0.8s var(--ease) both; }
+@keyframes open-rise { from { transform: translateY(100%); } }
+@keyframes open-sink { to { transform: scale(0.9); opacity: 0.4; } }
+
+/* Skills: a radar sweep uncovers it. */
+[data-opening="skills"]::view-transition-new(root) {
+  mask-image: conic-gradient(#000 var(--open), transparent 0);
+  animation: open-mask 0.9s ease-in-out both;
+}
+@keyframes open-mask { from { --open: 0%; } to { --open: 100%; } }
+
+/* Career: a slanted edge flies across. */
+[data-opening="career"]::view-transition-new(root) { animation-name: open-fly; }
+@keyframes open-fly {
+  from { clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); }
+  to { clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%); }
+}
+
+/* Awards: it swings in like a hanging badge. */
+[data-opening="awards"]::view-transition-new(root) { transform-origin: 50% 0; animation-name: open-swing; }
+@keyframes open-swing {
+  from { transform: translateY(-110%) rotate(14deg); }
+  55% { transform: rotate(-4deg); }
+  80% { transform: rotate(1.5deg); }
+}
+
+/* Resume: a sheet of paper is dealt onto the desk. */
+[data-opening="resume"]::view-transition-new(root) { animation-name: open-deal; }
+@keyframes open-deal { from { transform: translate(70%, 90%) rotate(28deg) scale(0.7); } }
+
+/* Projects: it flips down like a departure board. */
+[data-opening="projects"]::view-transition-old(root) {
+  transform-origin: 50% 50%;
+  animation: open-flap-out 0.35s ease-in both;
+}
+[data-opening="projects"]::view-transition-new(root) { animation: open-flap-in 0.5s 0.35s var(--ease) both; }
+@keyframes open-flap-out { to { transform: perspective(1400px) rotateX(-90deg); } }
+@keyframes open-flap-in { from { transform: perspective(1400px) rotateX(90deg); } }
+
+/* GitHub: blinds turn open. */
+[data-opening="github"]::view-transition-new(root) {
+  mask-image: linear-gradient(90deg, #000 var(--open), transparent 0);
+  mask-size: 12.5% 100%;
+  animation: open-mask 0.7s ease-in-out both;
+}
+
+/* YouTube: a play button grows until it fills the screen. */
+[data-opening="youtube"]::view-transition-new(root) { animation: open-play 0.9s ease-in both; }
+@keyframes open-play {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%); }
+  35%, 50% { clip-path: polygon(42% 36%, 62% 50%, 42% 64%); }
+  to { clip-path: polygon(-100% -200%, 300% 50%, -100% 300%); }
+}
+
+/* Activity: squares fill in like a contribution chart. */
+[data-opening="activity"]::view-transition-new(root) {
+  mask-image: linear-gradient(90deg, #000 var(--open), transparent 0), linear-gradient(#000 var(--open), transparent 0);
+  mask-size: 90px 90px;
+  mask-composite: intersect;
+  animation: open-mask 0.8s ease-in both;
+}
+
+/* Contact: a globe rises from the bottom. */
+[data-opening="contact"]::view-transition-new(root) { animation-name: open-globe; }
+@keyframes open-globe { from { clip-path: circle(0 at 50% 110%); } to { clip-path: circle(150% at 50% 110%); } }
 
 .palette {
   position: fixed;
@@ -832,52 +916,6 @@ footer {
   .channel:only-child .screen { height: clamp(280px, 46svh, 420px); margin: 0; }
 }
 
-/* ---------- How I build ---------- */
-.system { display: flex; }
-
-.system button {
-  flex: 1 1 0;
-  min-height: 84px;
-  background: var(--card);
-  line-height: 1.2;
-}
-
-.system [aria-pressed="true"] {
-  border-color: #3b4ff0;
-  background: #3b4ff0;
-  color: #fff;
-  transform: translateY(-5px);
-}
-
-.system i {
-  position: relative;
-  flex: 0 0 30px;
-  align-self: center;
-  height: 3px;
-  background: var(--ink);
-}
-
-.system i::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ff4f9a;
-  opacity: 0;
-}
-
-.system i.moving::after { animation: travel 0.45s linear; }
-
-@keyframes travel {
-  from { left: 0; opacity: 1; }
-  to { left: 20px; opacity: 1; }
-}
-
-.system-note { min-height: 50px; margin-top: 16px; }
-#architecture > .btn { align-self: flex-start; }
-
 /* ---------- Coding activity ---------- */
 .activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .activity .card { padding: 20px; border: 2px solid var(--ink); border-radius: 18px; background: var(--card); }
@@ -951,7 +989,6 @@ footer {
 /* ---------- Laptops: tighten the tallest sections so they fit one screen ---------- */
 @media (min-width: 861px) {
   .badge { height: clamp(250px, 36svh, 400px); }
-  .system button { min-height: clamp(84px, 22svh, 220px); }
   .contact li a { padding-block: 5px; }
 }
 
@@ -990,16 +1027,7 @@ footer {
   .board button { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 4px; }
   .repo:first-child { display: flex; align-items: stretch; }
   .repo:first-child h3 { font-size: 26px; }
-  .system { flex-direction: column; }
-  .system button { flex: none; min-height: 58px; }
-  .system i { flex: 0 0 24px; width: 3px; }
-  .system i::after { top: 0; left: -4px; }
   .globe canvas { height: 350px; }
-
-  @keyframes travel {
-    from { top: 0; opacity: 1; }
-    to { top: 16px; opacity: 1; }
-  }
 }
 
 @media (max-width: 620px) {

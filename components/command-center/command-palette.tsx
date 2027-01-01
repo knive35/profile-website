@@ -1,6 +1,7 @@
 "use client";
 
 import { profileData } from "@/data/profile";
+import { jumpTo } from "@/lib/jump";
 
 /** Quick navigation, opened with Ctrl+K or Cmd+K. */
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -9,9 +10,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const commands = [
     ...profileData.navLinks.map((link) => ({
       label: `Go to ${link.label}`,
-      action: () => {
-        window.location.hash = link.href;
-      },
+      action: () => void jumpTo(link.href.slice(1)),
     })),
     { label: "Open resume", action: () => void window.open(profileData.resumeUrl, "_blank") },
   ];
