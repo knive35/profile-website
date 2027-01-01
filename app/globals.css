@@ -562,7 +562,7 @@ footer {
 .pass > dl dd { font-weight: 600; }
 
 /* ---------- GitHub projects ---------- */
-.repos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 
 .repo {
   --bg: #7ce8dc;
@@ -643,9 +643,9 @@ footer {
 .preview-pipeline {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 12px;
   align-items: center;
-  padding: 0 18px;
+  padding: 0 10px;
 }
 
 .preview-pipeline b {
@@ -656,6 +656,7 @@ footer {
   border-radius: 14px;
   background: #2d1f6b;
   color: #fff;
+  font-size: 13px;
   line-height: 1.15;
   text-align: center;
   animation: light-up 4.8s calc(var(--i) * 1s) infinite;
@@ -665,7 +666,7 @@ footer {
   content: "";
   position: absolute;
   right: 100%;
-  width: 22px;
+  width: 12px;
   height: 4px;
   background: #ff9170;
 }
@@ -678,6 +679,7 @@ footer {
 .preview-days {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
   gap: 6px;
   padding: 14px;
 }
@@ -839,6 +841,13 @@ footer {
   .theme-toggle { margin-left: auto; }
 }
 
+@media (min-width: 861px) and (max-width: 1100px) {
+  .preview-pipeline { gap: 8px; padding: 0 8px; }
+  .preview-pipeline b { border-radius: 8px; font-size: 10px; }
+  .preview-pipeline b + b::before { width: 8px; }
+  .preview-days { gap: 4px; padding: 8px; font-size: 13px; }
+}
+
 @media (max-width: 860px) {
   .band { padding-block: 44px; }
   .hero { padding-block: 24px 36px; }
@@ -850,9 +859,6 @@ footer {
   .board button { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 4px; }
   .repo:first-child { display: flex; align-items: stretch; }
   .repo:first-child h3 { font-size: 26px; }
-  .preview-pipeline { gap: 12px; padding: 0 10px; }
-  .preview-pipeline b { font-size: 13px; }
-  .preview-pipeline b + b::before { width: 12px; }
   .system { flex-direction: column; }
   .system button { flex: none; min-height: 58px; }
   .system i { flex: 0 0 24px; width: 3px; }
