@@ -17,7 +17,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   ];
 
   return (
-    <div className="palette" onClick={onClose}>
+    <div className="palette" data-lenis-prevent onClick={onClose}>
       <div role="dialog" aria-label="Quick navigation" onClick={(e) => e.stopPropagation()}>
         {commands.map((command, i) => (
           <button
