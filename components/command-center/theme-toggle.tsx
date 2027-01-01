@@ -44,7 +44,7 @@ export function ThemeToggle() {
 
   return (
     <button className="theme-toggle" aria-pressed={night} onClick={(e) => toggle(e.currentTarget)}>
-      {night ? "Day mode" : "Night mode"}
+      <span>{night ? "Day mode" : "Night mode"}</span>
     </button>
   );
 }

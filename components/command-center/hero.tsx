@@ -10,8 +10,8 @@ export function Hero() {
         <p className="role">{profileData.title}</p>
         <p>{profileData.tagline}</p>
         <div className="row">
-          <a className="btn solid" href={profileData.resumeUrl} target="_blank" rel="noreferrer">
-            Resume
+          <a className="btn resume-btn" href={profileData.resumeUrl} target="_blank" rel="noreferrer">
+            View resume
           </a>
           {profileData.socials
             .filter((social) => social.iconName !== "mail")

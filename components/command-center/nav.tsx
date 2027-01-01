@@ -33,6 +33,9 @@ export function Nav() {
             </a>
           ))}
         </div>
+        <a href="#resume" className="nav-resume">
+          Resume
+        </a>
         <ThemeToggle />
       </nav>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
